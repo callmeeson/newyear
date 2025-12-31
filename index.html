@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy New Year ✨</title>
+
+<style>
+:root{
+  --bg1:#060814;
+  --bg2:#142a66;
+  --card:rgba(255,255,255,.10);
+  --border:rgba(255,255,255,.18);
+  --text:rgba(255,255,255,.92);
+  --muted:rgba(255,255,255,.7);
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(900px 700px at 20% 10%, #3d7bff30, transparent 60%),
+    radial-gradient(900px 700px at 85% 25%, #ffdd5530, transparent 60%),
+    linear-gradient(135deg,var(--bg1),var(--bg2));
+  padding:16px;
+}
+
+.card{
+  width:min(920px,96vw);
+  padding:28px;
+  border-radius:28px;
+  background:var(--card);
+  backdrop-filter:blur(14px);
+  border:1px solid var(--border);
+  box-shadow:0 18px 60px rgba(0,0,0,.45);
+}
+
+.badge{
+  display:inline-block;
+  padding:8px 14px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.06);
+  font-size:14px;
+  color:var(--muted);
+}
+
+h1{
+  margin:16px 0 10px;
+  font-size:clamp(36px,4vw,60px);
+  letter-spacing:-.03em;
+}
+
+.gradient{
+  background:linear-gradient(135deg,#ffdd55,#ff4fd8,#3d7bff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+p{
+  max-width:60ch;
+  color:var(--muted);
+  line-height:1.6;
+  margin:0 0 22px;
+}
+
+.timer{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin-bottom:18px;
+}
+
+@media(max-width:520px){
+  .timer{grid-template-columns:repeat(2,1fr)}
+}
+
+.unit{
+  padding:14px;
+  text-align:center;
+  border-radius:20px;
+  background:rgba(255,255,255,.08);
+  border:1px solid var(--border);
+}
+
+.value{
+  font-size:32px;
+  font-weight:800;
+}
+
+.label{
+  margin-top:6px;
+  font-size:12px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+/* VIDEO BUTTON */
+.video-btn{
+  margin:12px 0 18px;
+  padding:12px 18px;
+  border-radius:16px;
+  border:none;
+  cursor:pointer;
+  font-weight:700;
+  font-size:15px;
+  background:linear-gradient(135deg,#ffdd55,#ff4fd8,#3d7bff);
+  color:#000;
+}
+
+/* SPOTIFY */
+.spotify{
+  margin-top:8px;
+  padding:12px;
+  border-radius:22px;
+  background:rgba(255,255,255,.08);
+  border:1px solid var(--border);
+  backdrop-filter:blur(10px);
+  overflow:hidden;
+}
+
+.spotify iframe{
+  width:100%;
+  height:152px;
+  border-radius:14px;
+  border:0;
+  display:block;
+}
+
+/* MODAL */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.7);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:10;
+}
+
+.modal.active{display:flex}
+
+.modal-content{
+  width:min(900px,92vw);
+  aspect-ratio:16/9;
+  background:#000;
+  border-radius:20px;
+  overflow:hidden;
+  position:relative;
+}
+
+.modal-content iframe{
+  width:100%;
+  height:100%;
+}
+
+.close{
+  position:absolute;
+  top:10px;
+  right:10px;
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  border:none;
+  background:rgba(0,0,0,.6);
+  color:#fff;
+  font-size:18px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<main class="card">
+
+  <span class="badge">✨ New Beginnings</span>
+
+  <h1>
+    <span class="gradient">Happy New Year from Estanislao Family</span> 🎉
+  </h1>
+
+  <p>
+    Here’s to fresh starts, peaceful moments, and exciting dreams ahead.
+    Let the countdown begin ✨
+  </p>
+
+  <!-- COUNTDOWN -->
+  <div class="timer">
+    <div class="unit"><div class="value" id="d">0</div><div class="label">Days</div></div>
+    <div class="unit"><div class="value" id="h">0</div><div class="label">Hours</div></div>
+    <div class="unit"><div class="value" id="m">0</div><div class="label">Minutes</div></div>
+    <div class="unit"><div class="value" id="s">0</div><div class="label">Seconds</div></div>
+  </div>
+
+  <!-- VIDEO BUTTON -->
+  <button class="video-btn" onclick="openVideo()">▶ Watch Our Message</button>
+
+  <!-- SPOTIFY -->
+  <span class="badge">🎵 New Year Playlist</span>
+  <div class="spotify">
+    <iframe
+      src="https://open.spotify.com/embed/playlist/37i9dQZF1DX1YMPNuWL6BX"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      loading="lazy">
+    </iframe>
+  </div>
+
+</main>
+
+<!-- VIDEO MODAL -->
+<div class="modal" id="modal" onclick="closeVideo(event)">
+  <div class="modal-content">
+    <button class="close" onclick="closeVideo()">✕</button>
+
+    <iframe
+      id="videoFrame"
+      title="YouTube video player"
+      referrerpolicy="strict-origin-when-cross-origin"
+      frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen>
+    </iframe>
+  </div>
+</div>
+
+<script>
+/* COUNTDOWN */
+const target = new Date(`Jan 1, ${new Date().getFullYear()+1} 00:00:00`).getTime();
+const d=document.getElementById("d"),
+      h=document.getElementById("h"),
+      m=document.getElementById("m"),
+      s=document.getElementById("s");
+
+function update(){
+  const diff = target - Date.now();
+  if(diff <= 0) return;
+  d.textContent = Math.floor(diff/86400000);
+  h.textContent = Math.floor(diff/3600000)%24;
+  m.textContent = Math.floor(diff/60000)%60;
+  s.textContent = Math.floor(diff/1000)%60;
+}
+update();
+setInterval(update,1000);
+
+/* VIDEO MODAL */
+const modal = document.getElementById("modal");
+const frame = document.getElementById("videoFrame");
+
+function openVideo(){
+  modal.classList.add("active");
+  frame.src = "https://www.youtube.com/embed/fQfihNUas8U?autoplay=1&rel=0&playsinline=1";
+}
+
+function closeVideo(e){
+  if(e && e.target !== modal && !e.target.classList.contains("close")) return;
+  modal.classList.remove("active");
+  frame.src = "";
+}
+</script>
+
+</body>
+</html>
